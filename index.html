@@ -42,6 +42,7 @@
           <span class="cta__label">Open a channel</span>
           <span class="cta__addr">/contact/ →</span>
         </a>
+        <a class="hero__jump" href="#feed">See the current build ↓</a>
       </div>
     </section>
 
@@ -85,6 +86,56 @@
       </div>
     </section>
 
+    <section class="feed" id="feed" aria-labelledby="feed-title">
+      <div class="feed__head">
+        <span class="feed__label">CH 02 — TRANSMISSION</span>
+        <span class="feed__sig"><span class="feed__dot" aria-hidden="true"></span>LIVE FEED</span>
+      </div>
+      <h2 id="feed-title" class="feed__title">Inkling, on the monitor.</h2>
+      <p class="feed__copy">Prismatic's launch demo store — an artist-collab tattoo catalog that credits a named illustrator on every piece. Riso brights on cream, flash-sheet product grids, ink colorways. Everything below is the actual build.</p>
+
+      <figure class="monitor reveal">
+        <div class="monitor__chrome">
+          <span class="monitor__dots" aria-hidden="true"><i></i><i></i><i></i></span>
+          <span class="monitor__addr">thermal-inkling.myshopify.com</span>
+          <span class="monitor__rec"><span class="feed__dot" aria-hidden="true"></span>REC</span>
+        </div>
+        <div class="monitor__screen">
+          <img class="monitor__img" src="assets/demo-desktop.webp" width="1400" height="1747" loading="lazy" decoding="async" alt="Inkling storefront homepage: a riso-bright hero reading &quot;Real art. Fake permanence.&quot; beside a printed tattoo sheet held to skin, over a small-press manifesto.">
+          <div class="monitor__scan" aria-hidden="true"></div>
+          <figure class="pip">
+            <img src="assets/demo-mobile.webp" width="540" height="960" loading="lazy" decoding="async" alt="Inkling homepage on mobile: the flash-sheet hero with a printed riso tattoo sheet and announcement bar.">
+            <figcaption class="pip__cap">MOBILE</figcaption>
+          </figure>
+        </div>
+        <figcaption class="monitor__cap">PRISMATIC / INKLING · FULL DEMO STORE</figcaption>
+      </figure>
+
+      <div class="feed__grid">
+        <figure class="cell reveal">
+          <div class="cell__screen"><img src="assets/feed-flashsheet.webp" width="900" height="675" loading="lazy" decoding="async" alt="Flash-sheet collection grid: ruled, registration-marked product cards with item names, prices and &quot;drawn by&quot; artist credits, plus an Ink / Artist / Occasion filter rail."></div>
+          <figcaption class="cell__cap"><span class="cell__no">01</span> Flash-sheet grids</figcaption>
+        </figure>
+        <figure class="cell reveal">
+          <div class="cell__screen"><img src="assets/feed-colorway.webp" width="900" height="675" loading="lazy" decoding="async" alt="Product page with ink-colorway swatches: a blue riso spiral tattoo with selectable Ink colors, size, quantity and a printed gift note."></div>
+          <figcaption class="cell__cap"><span class="cell__no">02</span> Ink colorways</figcaption>
+        </figure>
+        <figure class="cell reveal">
+          <div class="cell__screen"><img src="assets/feed-bundle.webp" width="900" height="675" loading="lazy" decoding="async" alt="&quot;Pick any three, pay for two and a half&quot; bundle builder with a row of selectable tattoo packs and a running pick counter."></div>
+          <figcaption class="cell__cap"><span class="cell__no">03</span> Bundle builder</figcaption>
+        </figure>
+        <figure class="cell reveal">
+          <div class="cell__screen"><img src="assets/feed-creator.webp" width="900" height="675" loading="lazy" decoding="async" alt="Creator spotlight for guest artist Wren Aoki: a fine-line botanical illustration with the artist's bio on a bold blue scheme."></div>
+          <figcaption class="cell__cap"><span class="cell__no">04</span> Creator spotlight</figcaption>
+        </figure>
+      </div>
+
+      <p class="feed__foot">
+        <a class="feed__doclink" href="https://docs.thermalthemes.com/prismatic/">Section docs ↗</a>
+        <span class="feed__note">Live demo opens to all when Prismatic clears review.</span>
+      </p>
+    </section>
+
     <section class="contact">
       <p class="contact__pre">If your brand has a strong point of view and your storefront isn't carrying it —</p>
       <a class="contact__link" href="/contact/">Open a channel →</a>
@@ -101,5 +152,21 @@
       <a class="bar__link" href="/contact/">CONTACT →</a>
     </span>
   </footer>
+
+  <script>
+    (function () {
+      var els = document.querySelectorAll('.reveal');
+      if (!('IntersectionObserver' in window) || !els.length) {
+        els.forEach(function (el) { el.classList.add('is-in'); });
+        return;
+      }
+      var io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (e) {
+          if (e.isIntersecting) { e.target.classList.add('is-in'); io.unobserve(e.target); }
+        });
+      }, { rootMargin: '0px 0px -10% 0px', threshold: 0.12 });
+      els.forEach(function (el) { io.observe(el); });
+    })();
+  </script>
 </body>
 </html>
