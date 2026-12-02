@@ -387,7 +387,7 @@ body {
   background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6'><path fill='%23ff5a1f' d='M0 0l5 6 5-6z'/></svg>");
 }
 
-.field__input:invalid:not(:placeholder-shown):not(:focus) {
+.field__input:user-invalid:not(:focus) {
   border-color: #b54a3a;
 }
 
